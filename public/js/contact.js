@@ -1,6 +1,15 @@
 const form = document.getElementById('contact-form');
 const statusEl = document.getElementById('form-status');
 
+function setFormLoadTime() {
+  const loadTimeField = document.getElementById('form_loaded_at');
+  if (loadTimeField) {
+    loadTimeField.value = Date.now();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', setFormLoadTime);
+
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
 
@@ -24,6 +33,7 @@ form.addEventListener('submit', async (event) => {
     }
 
     form.reset();
+    setFormLoadTime();
     statusEl.textContent = "Thanks, we'll be in touch within one business day.";
     statusEl.classList.add('form-status--success');
   } catch (error) {
@@ -31,12 +41,5 @@ form.addEventListener('submit', async (event) => {
     statusEl.classList.add('form-status--error');
   } finally {
     button.disabled = false;
-  }
-});
-// Capture the form load time for the hidden timestamp field
-document.addEventListener('DOMContentLoaded', () => {
-  const loadTimeField = document.getElementById('form_loaded_at');
-  if (loadTimeField) {
-    loadTimeField.value = Date.now();
   }
 });
